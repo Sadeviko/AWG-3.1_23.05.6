@@ -155,7 +155,7 @@ jobs:
           echo "CONFIG_PACKAGE_luci-proto-amneziawg=y" >> .config
           echo "CONFIG_PACKAGE_luci-i18n-amneziawg-ru=y" >> .config
           
-          make defconfig
+          make defconfig FORCE=1
 
       - name: Build AmneziaWG packages
         run: |
@@ -169,7 +169,7 @@ jobs:
           # luci-proto-amneziawg -> amneziawg-tools -> kmod-amneziawg.
           # Keep this in a single make invocation to avoid rebuilding the
           # kernel package for every individual target, especially on 25.x.
-          make package/luci-proto-amneziawg/compile V=s
+          make package/luci-proto-amneziawg/compile V=s FORCE=1
           
           echo "Build completed. Checking for built packages..."
           find bin/ -name "*.?pk" | grep -E "(amneziawg|luci-proto-amneziawg|luci-i18n-amneziawg)" | head -10
