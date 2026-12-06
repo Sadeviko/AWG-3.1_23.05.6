@@ -27,7 +27,7 @@ on:
 
 jobs:
   generate-config:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     outputs:
       job-config: ${{ steps.generate-config.outputs.job-config }}
     steps:
@@ -139,6 +139,10 @@ jobs:
           WORKSPACE_DIR=$(pwd)
           
           cd "$SDK_DIR"
+
+          # Fix GNU install check on Ubuntu 24.04
+          sed -i 's/install --version/true/g' include/prereq-build.mk || true
+          touch staging_dir/host/.prereq-build
           
           # Update feeds to include LuCI
           ./scripts/feeds update -a
@@ -165,11 +169,8 @@ jobs:
 
           echo "Building AmneziaWG packages..."
 
-          # Building the top-level LuCI package also builds its dependencies:
-          # luci-proto-amneziawg -> amneziawg-tools -> kmod-amneziawg.
-          # Keep this in a single make invocation to avoid rebuilding the
-          # kernel package for every individual target, especially on 25.x.
           make package/luci-proto-amneziawg/compile V=s FORCE=1
+          make package/luci-i18n-amneziawg-ru/compile V=s FORCE=1
           
           echo "Build completed. Checking for built packages..."
           find bin/ -name "*.?pk" | grep -E "(amneziawg|luci-proto-amneziawg|luci-i18n-amneziawg)" | head -10
