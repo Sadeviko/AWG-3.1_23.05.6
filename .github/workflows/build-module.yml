@@ -162,7 +162,6 @@ jobs:
           echo "Building AmneziaWG packages..."
 
           make package/luci-proto-amneziawg/compile FORCE=1
-          make package/luci-i18n-amneziawg-ru/compile FORCE=1
           
           echo "Build completed. Checking for built packages..."
           find bin/ -name "*.?pk" | grep -E "(amneziawg|luci-proto-amneziawg|luci-i18n-amneziawg)" | head -10
