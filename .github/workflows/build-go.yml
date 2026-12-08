@@ -14,8 +14,10 @@ jobs:
 
       - name: Clone and build amneziawg-go
         run: |
-          REPO="https://github.com"
-          git clone "https://${REPO}"
+          HOST="github.com"
+          ORG="amnezia-vpn"
+          NAME="amneziawg-go"
+          git clone "https://${HOST}/${ORG}/${NAME}.git"
           cd amneziawg-go
           GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -trimpath -ldflags="-s -w" -o ../amneziawg-go .
 
