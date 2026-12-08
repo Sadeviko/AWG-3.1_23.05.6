@@ -1,0 +1,26 @@
+name: Build amneziawg-go
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-go:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Clone and build amneziawg-go
+        run: |
+          REPO="https://github.com"
+          git clone "https://${REPO}"
+          cd amneziawg-go
+          GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -trimpath -ldflags="-s -w" -o ../amneziawg-go .
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: amneziawg-go-mipsle
+          path: amneziawg-go
